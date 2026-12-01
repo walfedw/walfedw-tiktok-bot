@@ -32,12 +32,10 @@
         "Atención gente de PS4, acaban de salir nuevos parches que desbloquean los 60 FPS reales en juegazos pesados.",
         "¿Tu PS4 está diciendo solo que tira polvo? Yo me encargo de flashear tu consola e instalarte los juegos que tú elijas.",
         "Si juegas fútbol o campañas de mundo abierto en PS4 o PS3, mira lo que ya puedes instalar.",
-        "Top 3 juegazos gigantescos que sí o sí debes tener instalados en tu PS4 liberada."
+        "Top 3 juegazos gigantescos que sí o sí debes tener instalados en tu PS4 liberada.",
+        "Última hora: Warnel Chawpiovs v1.9.0 llega con expansión y correcciones para PS4 y PS3."
     ],
     "juegos": [
-        "Bloodborne",
-        "Uncharted Legacy of Thieves",
-        "Sekiro Shadows Die Twice",
         "Dark Souls III",
         "Red Dead Redemption 2",
         "Days Gone",
@@ -54,7 +52,10 @@
         "Ghost of Tsushima",
         "Dragon Ball Z Kakarot",
         "The Last of Us Part I",
-        "Horizon Forbidden West"
+        "Horizon Forbidden West",
+        "God of War",
+        "Ratchet & Clank",
+        "LittleBigPlanet 3"
     ],
     "temas": [
         "Do not request games/FPKGs do not a",
@@ -68,7 +69,8 @@
         "Última hora: Nuevos parches a 60 FPS para juegazos de PS4",
         "Nueva expansión y mejoras en los homebrew de Warnel Chawpiovs",
         "Novedades en mods y actualizaciones de fútbol para PS4 y PS3",
-        "Top 3 juegazos de mundo abierto que debes pedir en tu PS4"
+        "Top 3 juegazos de mundo abierto que debes pedir en tu PS4",
+        "Warnel Chawpiovs v1.9.0 suma Civil War y corrige fallos multijugador"
     ],
     "youtube_ids": []
 }
