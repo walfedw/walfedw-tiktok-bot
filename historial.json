@@ -37,13 +37,10 @@
         "¿Buscas una campaña que te atrape desde el primer minuto? Guarda este top tres.",
         "¿Al flashear tu consola pierdes tus partidas o ya no puedes jugar de a dos en casa?",
         "Si ya tienes Warnel Chawpiovs, apunta estas tres expansiones para tu próxima campaña.",
-        "¿Flashear tu consola borra tus partidas o impide jugar de a dos en casa?"
+        "¿Flashear tu consola borra tus partidas o impide jugar de a dos en casa?",
+        "Tres funciones brutales que desbloqueas al flashear tu PS4 o PS3 y casi nadie aprovecha."
     ],
     "juegos": [
-        "Ghost of Tsushima",
-        "Dragon Ball Z Kakarot",
-        "The Last of Us Part I",
-        "Horizon Forbidden West",
         "God of War",
         "Ratchet & Clank",
         "LittleBigPlanet 3",
@@ -59,7 +56,11 @@
         "Bloodborne",
         "Infamous Second Son",
         "Uncharted 4: A Thief's End",
-        "God of War Ragnarok"
+        "God of War Ragnarok",
+        "Resident Evil 4",
+        "Elden Ring",
+        "Cyberpunk 2077",
+        "Marvels Spider-Man Remastered"
     ],
     "temas": [
         "Do not request games/FPKGs do not a",
@@ -78,7 +79,8 @@
         "Tres campañas imperdibles para disfrutar en una PS4 liberada",
         "Dudas sobre partidas guardadas y multijugador local en PS4 y PS3",
         "Tres expansiones de Warnel Chawpiovs y sus novedades de contenido",
-        "Aclaramos dudas sobre seguridad, partidas guardadas y multijugador local en PS4 y PS3."
+        "Aclaramos dudas sobre seguridad, partidas guardadas y multijugador local en PS4 y PS3.",
+        "3 cosas ocultas que puedes hacer cuando liberas tu PS4 o PS3"
     ],
     "youtube_ids": []
 }
