@@ -5,4 +5,4 @@ moviepy==1.0.3
 Pillow
 numpy
 playwright
-yt-dlp
+yt-dlp[default]
