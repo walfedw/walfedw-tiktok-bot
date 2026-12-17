@@ -38,7 +38,8 @@
         "¿Al flashear tu consola pierdes tus partidas o ya no puedes jugar de a dos en casa?",
         "Si ya tienes Warnel Chawpiovs, apunta estas tres expansiones para tu próxima campaña.",
         "¿Flashear tu consola borra tus partidas o impide jugar de a dos en casa?",
-        "Tres funciones brutales que desbloqueas al flashear tu PS4 o PS3 y casi nadie aprovecha."
+        "Tres funciones brutales que desbloqueas al flashear tu PS4 o PS3 y casi nadie aprovecha.",
+        "Tres juegos para que tu sala termine a gritos."
     ],
     "juegos": [
         "God of War",
@@ -60,7 +61,11 @@
         "Resident Evil 4",
         "Elden Ring",
         "Cyberpunk 2077",
-        "Marvels Spider-Man Remastered"
+        "Marvels Spider-Man Remastered",
+        "Overcooked 2",
+        "Moving Out",
+        "Rayman Legends",
+        "Crash Team Racing Nitro-Fueled"
     ],
     "temas": [
         "Do not request games/FPKGs do not a",
@@ -80,7 +85,12 @@
         "Dudas sobre partidas guardadas y multijugador local en PS4 y PS3",
         "Tres expansiones de Warnel Chawpiovs y sus novedades de contenido",
         "Aclaramos dudas sobre seguridad, partidas guardadas y multijugador local en PS4 y PS3.",
-        "3 cosas ocultas que puedes hacer cuando liberas tu PS4 o PS3"
+        "3 cosas ocultas que puedes hacer cuando liberas tu PS4 o PS3",
+        "Top 3 para jugar entre cuatro"
     ],
-    "youtube_ids": []
+    "youtube_ids": [],
+    "categorias": [
+        "top3:coop_4_mandos"
+    ],
+    "estilos": []
 }
