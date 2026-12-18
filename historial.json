@@ -39,7 +39,8 @@
         "Si ya tienes Warnel Chawpiovs, apunta estas tres expansiones para tu próxima campaña.",
         "¿Flashear tu consola borra tus partidas o impide jugar de a dos en casa?",
         "Tres funciones brutales que desbloqueas al flashear tu PS4 o PS3 y casi nadie aprovecha.",
-        "Tres juegos para que tu sala termine a gritos."
+        "Tres juegos para que tu sala termine a gritos.",
+        "¿Vas a perder tu avance de cien horas?"
     ],
     "juegos": [
         "God of War",
@@ -47,8 +48,6 @@
         "LittleBigPlanet 3",
         "Marvel's Spider-Man",
         "Uncharted: The Nathan Drake Collection",
-        "Red Dead Redemption 2",
-        "Persona 5",
         "Gran Turismo 6",
         "Days Gone",
         "Detroit: Become Human",
@@ -59,13 +58,16 @@
         "Uncharted 4: A Thief's End",
         "God of War Ragnarok",
         "Resident Evil 4",
-        "Elden Ring",
         "Cyberpunk 2077",
         "Marvels Spider-Man Remastered",
         "Overcooked 2",
         "Moving Out",
         "Rayman Legends",
-        "Crash Team Racing Nitro-Fueled"
+        "Crash Team Racing Nitro-Fueled",
+        "Elden Ring",
+        "Persona 5",
+        "Red Dead Redemption 2",
+        "The Witcher 3"
     ],
     "temas": [
         "Do not request games/FPKGs do not a",
@@ -86,11 +88,13 @@
         "Tres expansiones de Warnel Chawpiovs y sus novedades de contenido",
         "Aclaramos dudas sobre seguridad, partidas guardadas y multijugador local en PS4 y PS3.",
         "3 cosas ocultas que puedes hacer cuando liberas tu PS4 o PS3",
-        "Top 3 para jugar entre cuatro"
+        "Top 3 para jugar entre cuatro",
+        "Mito vs Realidad: tus partidas guardadas"
     ],
     "youtube_ids": [],
     "categorias": [
-        "top3:coop_4_mandos"
+        "top3:coop_4_mandos",
+        "mitos:partidas"
     ],
     "estilos": []
 }
