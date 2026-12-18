@@ -8,6 +8,7 @@ from datetime import datetime, timezone, timedelta
 import requests
 
 from banco_guiones import BANCO
+from menciones import juegos_por_bloque, ordenar_por_mencion
 
 HISTORIAL_FILE = "historial.json"
 
@@ -21,6 +22,14 @@ PALABRAS_BLOQUEADAS_FEED = (
 PATRON_PROHIBIDO = re.compile(
     r"en l[ií]nea|online|\bpsn\b|playstation (network|plus)|ps ?plus|servidor|firmware|"
     r"\b\d{1,2}\.\d{1,2}\b|switch|nintendo|spider-?man 2|wukong|bote la noche|gratis|pirat|fpkg",
+    re.IGNORECASE
+)
+
+# Frases típicas de texto escrito por IA: se rechazan para que suene a persona
+PATRON_IA = re.compile(
+    r"sum[ée]rgete|en el mundo de|descubre|incre[ií]ble|revolucionari|no te pierdas|desbloquea|"
+    r"el futuro de|sin duda alguna|en conclusi[oó]n|aventura [eé]pica|experiencia (inmersiva|[uú]nica)|"
+    r"en este video|hoy te traigo|te presento|eleva tu",
     re.IGNORECASE
 )
 
@@ -111,6 +120,14 @@ def validar(datos, historial):
     prohibido = PATRON_PROHIBIDO.search(todo)
     if prohibido:
         return f"contiene algo prohibido: '{prohibido.group(0)}'"
+    suena_ia = PATRON_IA.search(loc)
+    if suena_ia:
+        return f"suena a texto de IA: '{suena_ia.group(0)}'"
+    if datos.get("formato_dia") == "top3":
+        bloques = juegos_por_bloque(loc.split(), juegos)
+        nombrados = [j for _, _, j in bloques]
+        if len(bloques) != 3 or None in nombrados or len(set(nombrados)) != 3:
+            return "en el Top 3 cada 'Número tres/dos/uno' debe nombrar uno de los 4 juegos de la lista, sin repetir"
     palabras = len(loc.split())
     if not 70 <= palabras <= 95:
         return f"tiene {palabras} palabras (deben ser 75 a 90)"
@@ -128,6 +145,7 @@ def validar(datos, historial):
 
 def construir_datos(formato, categoria, tema, gancho, locucion, juegos, busquedas=None, hashtags=None):
     etiqueta_cat = "".join(p.capitalize() for p in categoria.split("_"))
+    juegos = ordenar_por_mencion(list(juegos), locucion.split())  # el orden de descarga = orden en que se nombran
     return {
         "formato_dia": formato["clave"],
         "etiqueta_formato": formato["etiqueta"],
@@ -168,7 +186,8 @@ def generar_guion(noticias):
 
     prompt = f"""
 Eres guionista de TikTok en ESPAÑOL LATINO de Perú para Walfedw Services, que flashea PS4 y PS3.
-Hablas en primera persona, como un pata que sabe de consolas, no como un comercial.
+Hablas en primera persona, como un pata que sabe de consolas, no como un comercial ni como una IA:
+frases cortas, algún giro oral, una pregunta directa a quien mira, cero adjetivos exagerados y cero frases de anuncio.
 
 FORMATO: {formato['instruccion']}
 TEMA OBLIGATORIO DE HOY: {enfoque}
@@ -187,7 +206,8 @@ REGLAS:
 3. Consola flasheada: solo campañas offline con DLC y multijugador local de 2 a 4 mandos. Prohibido mencionar online, PSN, servidores, firmware, versiones, Switch o juegos exclusivos de PS5.
 4. No inventes noticias, parches, juegos ni funciones. No digas que algo es gratis.
 5. Jerga peruana suave y natural (pata, piola), máximo una vez.
-6. Locución de 75 a 90 palabras. Exactamente 4 juegos reales de PS4 o PS3 (mayoría PS4).
+6. En el Top 3, cada bloque empieza con "Número tres", "Número dos" y "Número uno" y nombra, justo después, UNO de los 4 juegos (el cuarto es de reserva), con su nombre tal cual aparece en la lista.
+7. Locución de 75 a 90 palabras. Exactamente 4 juegos reales de PS4 o PS3 (mayoría PS4).
 
 DEVUELVE SOLO ESTE JSON:
 {{"tema_novedad": "...", "gancho": "...", "locucion_completa": "...",

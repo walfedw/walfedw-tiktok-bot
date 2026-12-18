@@ -1,4 +1,5 @@
 import os
+import time
 import requests
 from rss_reader import obtener_noticias
 from script_gen import generar_guion
@@ -11,27 +12,39 @@ def enviar_a_telegram(video_path, titulo, guion_completo, hashtags):
     if not token or not chat_id:
         raise ValueError("Error: Faltan las credenciales de Telegram.")
 
-    url_video = f"https://api.telegram.org/bot{token}/sendVideo"
-    mensaje_caption = (
-        f"🔥 *¡NUEVO TIKTOK VIRAL (WALFEDW SERVICES)!*\n\n"
-        f"📌 *Enfoque:* {titulo}\n\n"
-        f"🎙️ *Guion:*\n{guion_completo}\n\n"
-        f"🏷️ *Hashtags:*\n{hashtags}"
-    )
+    # Telegram limita el caption a 1024 caracteres. Se envía en texto plano (sin Markdown)
+    # porque un solo símbolo raro hacía que Telegram rechazara todo el mensaje.
+    cabecera = f"NUEVO TIKTOK (WALFEDW SERVICES)\n\nEnfoque: {titulo}\n\nHashtags:\n{hashtags}"
+    caption = cabecera[:1020]
+    url = f"https://api.telegram.org/bot{token}"
 
-    with open(video_path, 'rb') as video_file:
-        payload = {
-            'chat_id': chat_id,
-            'caption': mensaje_caption,
-            'parse_mode': 'Markdown'
-        }
-        files = {'video': video_file}
-        response = requests.post(url_video, data=payload, files=files)
-    
-    if response.status_code == 200:
-        print("Video enviado exitosamente a Telegram.")
+    for intento in range(1, 4):
+        try:
+            with open(video_path, "rb") as video_file:
+                r = requests.post(f"{url}/sendVideo", data={"chat_id": chat_id, "caption": caption,
+                                                            "supports_streaming": True},
+                                  files={"video": video_file}, timeout=180)
+            if r.status_code == 200:
+                print("Video enviado exitosamente a Telegram.")
+                break
+            print(f"Telegram respondió {r.status_code}: {r.text[:200]} (intento {intento})")
+        except requests.RequestException as e:
+            print(f"Error de red con Telegram (intento {intento}): {e}")
+        time.sleep(5 * intento)
     else:
-        raise RuntimeError(f"Error al enviar a Telegram ({response.status_code}): {response.text}")
+        raise RuntimeError("No se pudo enviar el video a Telegram (el MP4 queda en los artefactos del workflow).")
+
+    # Guion e informe de clips en mensajes aparte (el guion completo no cabe en el caption)
+    informe = ""
+    if os.path.exists("informe_clips.txt"):
+        with open("informe_clips.txt", encoding="utf-8") as f:
+            informe = f.read()
+    for texto in (f"Guion:\n{guion_completo}", informe):
+        if texto.strip():
+            try:
+                requests.post(f"{url}/sendMessage", data={"chat_id": chat_id, "text": texto[:4000]}, timeout=30)
+            except requests.RequestException as e:
+                print(f"No se pudo enviar el mensaje extra: {e}")
 
 def main():
     print("1. Consultando novedades de la Scene...")

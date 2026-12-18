@@ -68,7 +68,7 @@ BANCO = {
         "clasicos_ps3": (
             "Top 3 clásicos de PS3",
             "Top 3 clásicos de PS3",
-            "Si tuviste PS3, el número uno te va a doler.",
+            "Si tuviste PS3, el último de este top te va a doler.",
             "Número tres: Ratchet and Clank Atrapados en el Tiempo, armas absurdas y mucho humor. Número dos: Ni no Kuni, que parece una película animada que puedes controlar. Número uno: The Last of Us, el viaje de Joel y Ellie que a muchos nos dejó mirando la pantalla en completo silencio un buen rato. ¿Cuál pondrías tú primero? Déjalo en los comentarios y consulta al WhatsApp de Walfedw.",
             ["The Last of Us", "Ni no Kuni", "Ratchet and Clank A Crack in Time", "Heavy Rain"]),
         "parejas": (

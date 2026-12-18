@@ -1,2 +1,2 @@
 Pon aqui tus archivos .mp3 de musica de fondo (sin copyright).
-El bot elige una distinta cada vez.
+El bot elige una distinta cada vez, sin repetir la ultima.
