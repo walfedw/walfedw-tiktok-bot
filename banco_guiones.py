@@ -9,12 +9,12 @@ BANCO = {
             "¿Sabías que Bloodborne se puede mover a 60 FPS?",
             "Sony lo dejó en treinta, pero la comunidad creó un parche para consolas liberadas. Donde mejor se luce es en PS4 Pro, porque el resultado depende del modelo. Esquivar y contraatacar se siente muchísimo más suave. Y no todos los juegos tienen parche, así que pregunta antes por tu favorito. Yo reviso tu consola y te digo qué se puede hacer. Mándame tu modelo al WhatsApp de Walfedw.",
             ["Bloodborne", "Dark Souls III", "Sekiro Shadows Die Twice", "Nioh"]),
-        "cuidado_consola": (
-            "Cuidado y limpieza de la consola",
-            "Radar gamer: señales de que tu PS4 necesita cariño",
-            "Si tu PS4 suena como licuadora, no la ignores.",
-            "Ese ruido suele avisar que hay polvo acumulado o que la pasta térmica ya cumplió su ciclo. Ponla en un lugar ventilado, nunca sobre la cama ni encerrada en un mueble, y que un técnico la limpie cada cierto tiempo. Así aguanta mejor campañas pesadas como God of War, Days Gone, Horizon o The Last of Us. Guarda este video y escríbeme al WhatsApp de Walfedw.",
-            ["God of War", "Days Gone", "Horizon Zero Dawn", "The Last of Us Remastered"]),
+        "dlcs_y_ediciones": (
+            "Ediciones completas y DLCs en consolas flasheadas",
+            "Radar gamer: juegos con todos sus DLCs",
+            "¿Jugar campañas incompletas? En consola liberada eso ya fue.",
+            "Con el sistema bien configurado puedes cargar ediciones completas con todas sus expansiones y extras desde el primer día. Imagina disfrutar The Witcher 3 con Blood and Wine, Horizon con Frozen Wilds, o Resident Evil con sus capítulos adicionales sin estar buscando parches aparte. Cada juego queda listo para arrancar de frente desde tu menú. Mándame tu modelo al WhatsApp de Walfedw y armamos tu catálogo.",
+            ["The Witcher 3", "Horizon Zero Dawn", "Bloodborne", "Spider-Man"]),
         "cooperativo": (
             "Juegos cooperativos locales de 2 mandos",
             "Radar gamer: campañas para jugar de a dos",
@@ -31,7 +31,7 @@ BANCO = {
             "Clásicos de PS3 que siguen vigentes",
             "Radar gamer: clásicos de PS3 que aguantan",
             "No vendas tu PS3 todavía, primero escucha esto.",
-            "Esa consola guarda campañas que marcaron a toda una generación. Metal Gear Solid 4, con su historia de película. God of War III y sus jefes gigantes. Uncharted 2, que todavía emociona, e Infamous 2 con sus poderes eléctricos. Antes de rematarla por cualquier precio, sácale el polvo, conecta el mando y pruébala de nuevo. Y si quieres, pregúntame por el flasheo de tu modelo al WhatsApp de Walfedw.",
+            "Esa consola guarda campañas que marcaron a toda una generación. Metal Gear Solid 4, con su historia de película. God of War III y sus jefes gigantes. Uncharted 2, que todavía emociona, e Infamous 2 con sus poderes eléctricos. Antes de rematarla por cualquier precio, conecta el mando y pruébala con un buen catálogo cargado. Pregúntame por el flasheo de tu modelo al WhatsApp de Walfedw.",
             ["Metal Gear Solid 4", "God of War III", "Uncharted 2", "Infamous 2"]),
         "retas_locales": (
             "Juegos de pelea para retas en casa",
@@ -107,13 +107,13 @@ BANCO = {
             "Si vale la pena flashear una PS3",
             "Mito vs Realidad: la PS3 ya no sirve",
             "Dicen que la PS3 ya fue. Yo no estaría tan seguro.",
-            "Tiene sus años, sí, pero su catálogo sigue siendo enorme. Demon's Souls, Metal Gear Solid 4, God of War III y Red Dead Redemption todavía dan muchas horas de diversión. Eso sí, antes de flashearla hay que revisar el modelo y cómo está de temperatura, porque una consola descuidada puede fallar. Si la tienes guardada, mándame una foto de la etiqueta al WhatsApp de Walfedw.",
+            "Tiene sus años, sí, pero su catálogo sigue siendo enorme. Demon's Souls, Metal Gear Solid 4, God of War III y Red Dead Redemption todavía dan muchas horas de diversión. Eso sí, antes de flashearla hay que revisar el modelo exacto para instalarle el sistema que mejor le va. Si la tienes guardada, mándame una foto de la etiqueta al WhatsApp de Walfedw.",
             ["Demon's Souls", "Red Dead Redemption", "Metal Gear Solid 4", "God of War III"]),
-        "temperatura": (
-            "Temperatura y ventilador",
-            "Mito vs Realidad: el calor en tu PS4",
-            "¿Tu PS4 calienta por estar flasheada? No tan rápido.",
-            "Casi siempre el culpable es el polvo acumulado, la pasta térmica seca o un mueble sin nada de aire. En una consola liberada puedes ajustar a qué temperatura acelera el ventilador, pero eso no reemplaza una buena limpieza. Si se apaga sola o bota un aviso de calor, deja de jugar y hazla revisar pronto. Guarda este video y cuéntame tu caso al WhatsApp de Walfedw.",
-            ["The Last of Us Part II", "God of War", "Days Gone", "Control"]),
+        "espacio_disco": (
+            "Espacio de disco e instalación de juegos",
+            "Mito vs Realidad: el espacio en tu PS4",
+            "¿Te quedaste sin espacio en tu PS4 flasheada?",
+            "Muchos piensan que al llenar el disco ya no pueden jugar nada más. Realidad: puedes borrar los juegos que ya terminaste y cargar nuevos cuando quieras, sin perder tu sistema ni tus partidas guardadas. También se puede ampliar con un disco externo bien configurado para llevar tu catálogo completo. Si quieres renovar tu lista de juegos, escríbeme al WhatsApp de Walfedw.",
+            ["Red Dead Redemption 2", "God of War Ragnarok", "The Last of Us Part II", "Ghost of Tsushima"]),
     },
 }
