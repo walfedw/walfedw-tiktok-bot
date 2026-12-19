@@ -1,7 +1,7 @@
 """Editor automático PRO 720x1280 para TikTok:
 prioriza videos reales (GoldHEN/HEN/trailers/gameplay), deja imágenes solo de respaldo,
 corrige la pronunciación de TTS (GoldHEN/HEN/Walfedw), corta rápido ante bloqueos de
-YouTube y usa animaciones fluidas.
+YouTube y usa animaciones fluidas + SFX mejorados.
 """
 import os
 import re
@@ -258,18 +258,23 @@ def pulso_suave(t, amp=0.018, freq=3.2):
     return 1.0 + amp * math.sin(t * freq)
 
 
+def color_borde_vivo(base, acento, t):
+    k = 0.5 + 0.5 * math.sin(t * 2.6)
+    return tuple(int(base[i] * (1.0 - 0.35 * k) + acento[i] * (0.35 * k)) for i in range(3))
+
+
 class ParticulasFondo:
-    def __init__(self, cantidad=20, color=(0, 220, 255)):
+    def __init__(self, cantidad=24, color=(0, 220, 255)):
         rng = random.Random(42)
         self.color = color
         self.items = [
             {
                 "x": rng.uniform(0, W),
                 "y": rng.uniform(0, H),
-                "vy": rng.uniform(12, 34),
-                "vx": rng.uniform(-6, 6),
-                "r": rng.uniform(1.8, 4.2),
-                "alpha": rng.randint(25, 75),
+                "vy": rng.uniform(14, 38),
+                "vx": rng.uniform(-7, 7),
+                "r": rng.uniform(1.8, 4.5),
+                "alpha": rng.randint(28, 85),
                 "fase": rng.uniform(0, math.pi * 2),
             }
             for _ in range(cantidad)
@@ -279,9 +284,9 @@ class ParticulasFondo:
         overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(overlay)
         for p in self.items:
-            px = (p["x"] + p["vx"] * t + 8 * math.sin(t * 0.8 + p["fase"])) % W
+            px = (p["x"] + p["vx"] * t + 9 * math.sin(t * 0.9 + p["fase"])) % W
             py = (p["y"] - p["vy"] * t) % H
-            r = p["r"] * (0.9 + 0.15 * math.sin(t * 1.8 + p["fase"]))
+            r = p["r"] * (0.9 + 0.18 * math.sin(t * 2.0 + p["fase"]))
             col = self.color + (p["alpha"],)
             d.ellipse([px - r, py - r, px + r, py + r], fill=col)
         base.paste(overlay, (0, 0), overlay)
@@ -436,7 +441,7 @@ def clips_locales():
 
 
 def capturas_steam(juegos, carpeta, maximo):
-    """Solo respaldo si YouTube no devolvió suficientes videos."""
+    """Solo respaldo si YouTube y clips locales no alcanzan."""
     salida = []
     for juego in juegos:
         if len(salida) >= maximo:
@@ -511,9 +516,9 @@ def obtener_recursos_visuales(datos, carpeta):
         if ruta:
             gameplay.append({"ruta": ruta, "tipo": "juego"})
 
-    # 3. Clips locales reales del usuario
+    # 3. Clips locales reales del usuario (hasta 5 para priorizar video sobre fotos)
     locales = [{"ruta": r, "tipo": "local"} for r in clips_locales()]
-    cameo = random.sample(locales, min(len(locales), 2)) if locales else []
+    cameo = random.sample(locales, min(len(locales), 5)) if locales else []
 
     # 4. Imágenes de Steam SOLO como respaldo si hay pocos videos
     nuevos = len(goldhen) + len(gameplay)
@@ -614,7 +619,7 @@ def componer_fondo(img, salida, vertical, t_local, dur, efecto, borde):
     fondo = panel.resize((27, 48), BILINEAR, box=((pw - franja) / 2, 0, (pw + franja) / 2, ph))
     fondo = ImageEnhance.Brightness(fondo.resize((W, H), Image.Resampling.BICUBIC)).enhance(0.32)
     arriba = PANEL_CENTRO_Y - ph // 2
-    ImageDraw.Draw(fondo).rectangle([0, arriba - 4, W, arriba + ph + 3], fill=borde)
+    ImageDraw.Draw(fondo).rectangle([0, arriba - 5, W, arriba + ph + 4], fill=borde)
     fondo.paste(panel, (0, arriba))
     return fondo
 
@@ -795,7 +800,7 @@ def tarjeta_cierre():
     return img
 
 
-# ---------------------------------------------------------------- audio
+# ---------------------------------------------------------------- audio (SFX mejorados)
 def generar_sfx(ruta, duracion, cortes, pops):
     audio = np.zeros(int(duracion * SR) + SR)
     rng = np.random.default_rng()
@@ -803,21 +808,40 @@ def generar_sfx(ruta, duracion, cortes, pops):
     def poner(t, onda):
         i = max(0, int(t * SR))
         n = min(len(onda), len(audio) - i)
-        audio[i : i + n] += onda[:n]
+        if n > 0:
+            audio[i : i + n] += onda[:n]
 
     def barrido(dur, f0, f1, vol, caida):
         t = np.linspace(0, dur, int(dur * SR), endpoint=False)
         fase = 2 * np.pi * (f0 * t + (f1 - f0) * t ** 2 / (2 * dur))
         return vol * np.exp(-caida * t) * np.sin(fase)
 
-    poner(0.0, barrido(0.45, 160, 45, 0.4, 7))
+    # Impacto grave + brillo en el segundo 0 (gancho)
+    poner(0.0, barrido(0.55, 170, 38, 0.55, 6.0))
+    poner(0.0, barrido(0.18, 600, 1400, 0.14, 16.0))
+
+    # Whoosh en cada cambio de clip + pequeño clic sutil
     for c in cortes[1:]:
-        n = int(0.16 * SR)
-        ruido = np.convolve(rng.standard_normal(n), np.ones(14) / 14, mode="same")
-        poner(c - 0.08, 0.12 * ruido * np.sin(np.linspace(0, np.pi, n)) ** 2)
+        n = int(0.22 * SR)
+        ruido = np.convolve(rng.standard_normal(n), np.ones(12) / 12, mode="same")
+        env = np.sin(np.linspace(0, np.pi, n)) ** 2
+        poner(c - 0.11, 0.16 * ruido * env)
+        poner(c, barrido(0.09, 280, 120, 0.18, 22.0))
+
+    # Pop + ding agudo en cada tarjeta/pop-up o TOP #
     for t in pops:
-        poner(t, barrido(0.12, 340, 920, 0.16, 18))
-    pcm = (np.clip(audio[: int(duracion * SR)], -0.9, 0.9) * 32767).astype("<i2")
+        poner(t, barrido(0.13, 360, 1080, 0.22, 17.0))
+        poner(t + 0.03, barrido(0.18, 1200, 1600, 0.08, 20.0))
+
+    # Riser corto antes del cierre (flyer de WhatsApp)
+    if len(cortes) > 0:
+        t_cierre = cortes[-1]
+        n = int(0.65 * SR)
+        t = np.linspace(0, 0.65, n, endpoint=False)
+        riser = 0.12 * (t / 0.65) ** 2 * np.sin(2 * np.pi * (220 * t + 550 * t ** 2))
+        poner(t_cierre - 0.65, riser)
+
+    pcm = (np.clip(audio[: int(duracion * SR)], -0.92, 0.92) * 32767).astype("<i2")
     with wave.open(ruta, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
@@ -840,7 +864,7 @@ def elegir_musica():
 
 def filtro_audio(total, hay_musica):
     voz = f"[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,aresample={SR},apad,atrim=0:{total:.3f}"
-    sfx = f"[2:a]aresample={SR},volume=0.65[sfx]"
+    sfx = f"[2:a]aresample={SR},volume=0.7[sfx]"
     if not hay_musica:
         return f"{voz}[v];{sfx};[v][sfx]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]"
     return (
@@ -875,12 +899,12 @@ def crear_video(datos_guion, archivo_salida="noticia_tiktok.mp4"):
         recursos = obtener_recursos_visuales(datos_guion, tmp)
         cortes = planificar_cortes(principal, recursos, tiempos)
 
-        print("3. Preparando gráficos y animaciones suaves...")
+        print("3. Preparando gráficos, animaciones y SFX...")
         marca = capa_marca(tema)
         wa_badge = capa_whatsapp()
         hook = tarjeta_gancho(gancho, tema)
         chip = pastilla(etiqueta.upper(), tema, 600, 64, 31)
-        particulas = ParticulasFondo(cantidad=20, color=tema["acento"])
+        particulas = ParticulasFondo(cantidad=24, color=tema["acento"])
         marcas_top = eventos_top(tiempos) if formato == "top3" else []
         tops = {n: pastilla(f"TOP #{n}", tema, 220, 80, 46) for _, n in marcas_top}
         textos_pop = REACCIONES.get(formato, REACCIONES["noticiero"])
@@ -976,6 +1000,7 @@ def crear_video(datos_guion, archivo_salida="noticia_tiktok.mp4"):
                     largo = int(math.ceil((corte["fin"] - corte["ini"]) * FPS)) + 1
                     frames, salida, vertical = leer_segmento(corte, largo)
                 t_local = (n - primero) / FPS
+                borde_vivo = color_borde_vivo(tema["borde"], tema["acento"], t)
                 img = componer_fondo(
                     frames[min(n - primero, len(frames) - 1)],
                     salida,
@@ -983,7 +1008,7 @@ def crear_video(datos_guion, archivo_salida="noticia_tiktok.mp4"):
                     t_local,
                     corte["fin"] - corte["ini"],
                     corte["efecto"],
-                    tema["borde"],
+                    borde_vivo,
                 )
                 if ultimo_frame is not None and t_local < 0.22:
                     alpha = ease_out_cubic(t_local / 0.22)
@@ -1011,10 +1036,10 @@ def crear_video(datos_guion, archivo_salida="noticia_tiktok.mp4"):
 
                 for ini, fin, sub in subs:
                     if ini <= t < fin:
-                        pegar(img, sub, 360, SUBS_CENTRO_Y, 1.0 + 0.03 * max(0.0, 1.0 - (t - ini) / 0.14))
+                        pegar(img, sub, 360, SUBS_CENTRO_Y, 1.0 + 0.04 * max(0.0, 1.0 - (t - ini) / 0.14))
                         break
 
-                pegar(img, wa_badge, 360, WA_Y + 28, pulso_suave(t, amp=0.018, freq=3.2))
+                pegar(img, wa_badge, 360, WA_Y + 28, pulso_suave(t, amp=0.022, freq=3.6))
                 dibujar_barra_progreso(img, t / max(total, 0.1), tema)
             else:
                 t_local = t - principal
@@ -1030,3 +1055,6 @@ def crear_video(datos_guion, archivo_salida="noticia_tiktok.mp4"):
 
     print(f"Video listo: {archivo_salida} ({os.path.getsize(archivo_salida) / 1e6:.1f} MB)")
     return archivo_salida
+```[cite: 3]
+
+Si quieres que también agregue el lector de noticias frescas por RSS (Wololo / Gematsu / escena PlayStation) para que los guiones hablen de lo último, pégame tu `main.py` actual y te lo devuelvo listo.
