@@ -1,6 +1,7 @@
 """Editor automático PRO 720x1280 para TikTok:
 prioriza videos reales (GoldHEN/HEN/trailers/gameplay), deja imágenes solo de respaldo,
-corrige la pronunciación de TTS (GoldHEN/HEN/Walfedw) y mejora la fluidez visual.
+corrige la pronunciación de TTS (GoldHEN/HEN/Walfedw), corta rápido ante bloqueos de
+YouTube y usa animaciones fluidas.
 """
 import os
 import re
@@ -352,7 +353,7 @@ class Descargador:
         self.carpeta = carpeta
         self.bloqueos = 0
         self.usados = ids_usados()
-        self.base = ["yt-dlp", "--force-ipv4", "--no-playlist", "--socket-timeout", "20"]
+        self.base = ["yt-dlp", "--force-ipv4", "--no-playlist", "--socket-timeout", "15"]
         cookies = os.environ.get("YT_COOKIES", "").strip()
         if cookies:
             ruta = os.path.join(carpeta, "cookies.txt")
@@ -365,20 +366,25 @@ class Descargador:
             r = subprocess.run(self.base + args, capture_output=True, text=True, timeout=timeout)
         except (subprocess.TimeoutExpired, FileNotFoundError) as e:
             print(f"[yt-dlp] {type(e).__name__}")
+            self.bloqueos += 1
             return None
         if r.returncode != 0:
             errores = [l for l in r.stderr.splitlines() if l.startswith("ERROR")]
-            print(f"[yt-dlp] {errores[-1][:250] if errores else r.stderr[-250:]}")
-            if "not a bot" in r.stderr:
+            print(f"[yt-dlp] {errores[-1][:220] if errores else r.stderr[-220:]}")
+            if (
+                "not a bot" in r.stderr
+                or "Failed to extract any player response" in r.stderr
+                or "player response" in r.stderr
+            ):
                 self.bloqueos += 1
             return None
         self.bloqueos = 0
         return r.stdout
 
     def buscar(self, consulta, exigir=None):
-        if self.bloqueos >= 3 or not shutil.which("yt-dlp"):
+        if self.bloqueos >= 2 or not shutil.which("yt-dlp"):
             return None
-        salida = self.ejecutar(["--flat-playlist", "-J", f"ytsearch15:{consulta}"], 45)
+        salida = self.ejecutar(["--flat-playlist", "-J", f"ytsearch12:{consulta}"], 30)
         if not salida:
             return None
         candidatos = []
@@ -395,8 +401,8 @@ class Descargador:
             candidatos.append(e)
         random.shuffle(candidatos)
 
-        for e in candidatos[:3]:
-            if self.bloqueos >= 3:
+        for e in candidatos[:2]:
+            if self.bloqueos >= 2:
                 break
             vid, dur = e["id"], e["duration"]
             inicio = int(dur * random.uniform(0.18, 0.65))
@@ -411,7 +417,7 @@ class Descargador:
                     base + ".%(ext)s",
                     f"https://www.youtube.com/watch?v={vid}",
                 ],
-                120,
+                40,
             )
             archivos = [a for a in glob.glob(base + ".*") if not a.endswith((".part", ".ytdl"))]
             if ok is not None and archivos and clip_utilizable(archivos[0]):
@@ -478,9 +484,13 @@ def obtener_recursos_visuales(datos, carpeta):
 
     # 1. Prioridad máxima: videos reales de GoldHEN (PS4) / HEN (PS3)
     goldhen = []
-    consultas = list(CONSULTAS_HEN + random.sample(CONSULTAS_GOLDHEN, len(CONSULTAS_GOLDHEN))) if es_ps3 else random.sample(CONSULTAS_GOLDHEN, len(CONSULTAS_GOLDHEN))
+    consultas = (
+        list(CONSULTAS_HEN + random.sample(CONSULTAS_GOLDHEN, len(CONSULTAS_GOLDHEN)))
+        if es_ps3
+        else random.sample(CONSULTAS_GOLDHEN, len(CONSULTAS_GOLDHEN))
+    )
     for q in consultas:
-        if len(goldhen) >= 3:
+        if len(goldhen) >= 2 or descargador.bloqueos >= 2:
             break
         ruta = descargador.buscar(q, exigir=r"hen\b|goldhen|multiman")
         if ruta:
@@ -488,14 +498,14 @@ def obtener_recursos_visuales(datos, carpeta):
 
     # 2. Videos de gameplay / trailers de los juegos
     gameplay = []
-    for juego in juegos[:4]:
+    for juego in juegos[:3]:
+        if len(gameplay) >= 2 or descargador.bloqueos >= 2:
+            break
         ruta = descargador.buscar(f"{juego} {consola} gameplay trailer")
-        if not ruta:
-            ruta = descargador.buscar(f"{juego} {consola} gameplay no commentary")
         if ruta:
             gameplay.append({"ruta": ruta, "tipo": "juego"})
     for q in datos.get("busquedas_youtube", []):
-        if len(gameplay) >= 4:
+        if len(gameplay) >= 2 or descargador.bloqueos >= 2:
             break
         ruta = descargador.buscar(q)
         if ruta:
@@ -517,6 +527,8 @@ def obtener_recursos_visuales(datos, carpeta):
             if pila:
                 mezcla.append(pila.pop(0))
     print(f"Recursos: {nuevos} videos YT/GoldHEN, {len(cameo)} clips propios, {len(fotos_respaldo)} imágenes de respaldo.")
+    if descargador.bloqueos >= 2:
+        print("AVISO: YouTube falló o bloqueó la IP. Se usaron clips propios e imágenes de respaldo.")
     return mezcla
 
 
@@ -973,7 +985,6 @@ def crear_video(datos_guion, archivo_salida="noticia_tiktok.mp4"):
                     corte["efecto"],
                     tema["borde"],
                 )
-                # Crossfade suave entre clips en vez de flash duro
                 if ultimo_frame is not None and t_local < 0.22:
                     alpha = ease_out_cubic(t_local / 0.22)
                     img = Image.blend(ultimo_frame, img, alpha)
