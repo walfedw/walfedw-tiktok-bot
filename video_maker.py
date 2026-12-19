@@ -1055,6 +1055,3 @@ def crear_video(datos_guion, archivo_salida="noticia_tiktok.mp4"):
 
     print(f"Video listo: {archivo_salida} ({os.path.getsize(archivo_salida) / 1e6:.1f} MB)")
     return archivo_salida
-```[cite: 3]
-
-Si quieres que también agregue el lector de noticias frescas por RSS (Wololo / Gematsu / escena PlayStation) para que los guiones hablen de lo último, pégame tu `main.py` actual y te lo devuelvo listo.
