@@ -41,7 +41,8 @@
         "Tres funciones brutales que desbloqueas al flashear tu PS4 o PS3 y casi nadie aprovecha.",
         "¿Tu PS4 calienta por estar flasheada? No tan rápido.",
         "¿Vas a perder tu avance de cien horas?",
-        "¿Para flashear tu PS4 hay que abrirla? Para nada."
+        "¿Para flashear tu PS4 hay que abrirla? Para nada.",
+        "¿Flasheada ya no puedes jugar con tu hermano?"
     ],
     "juegos": [
         "Ratchet & Clank",
@@ -68,7 +69,11 @@
         "God of War Ragnarok",
         "Days Gone",
         "Ghost of Tsushima",
-        "Uncharted 4"
+        "Uncharted 4",
+        "Cuphead",
+        "Crash Team Racing Nitro-Fueled",
+        "Rayman Legends",
+        "Castle Crashers"
     ],
     "temas": [
         "Do not request games/FPKGs do not a",
@@ -91,13 +96,15 @@
         "3 cosas ocultas que puedes hacer cuando liberas tu PS4 o PS3",
         "Mito vs Realidad: el calor en tu PS4",
         "Mito vs Realidad: tus partidas guardadas",
-        "Mito vs Realidad: flasheo sin abrir tu consola"
+        "Mito vs Realidad: flasheo sin abrir tu consola",
+        "Mito vs Realidad: jugar de a dos en casa"
     ],
     "youtube_ids": [],
     "categorias": [
         "mitos:temperatura",
         "mitos:partidas",
-        "mitos:dano_consola"
+        "mitos:dano_consola",
+        "mitos:dos_mandos"
     ],
     "estilos": []
 }
