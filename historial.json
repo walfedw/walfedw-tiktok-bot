@@ -38,10 +38,10 @@
         "¿Al flashear tu consola pierdes tus partidas o ya no puedes jugar de a dos en casa?",
         "Si ya tienes Warnel Chawpiovs, apunta estas tres expansiones para tu próxima campaña.",
         "¿Flashear tu consola borra tus partidas o impide jugar de a dos en casa?",
-        "Tres funciones brutales que desbloqueas al flashear tu PS4 o PS3 y casi nadie aprovecha."
+        "Tres funciones brutales que desbloqueas al flashear tu PS4 o PS3 y casi nadie aprovecha.",
+        "¿Tu PS4 calienta por estar flasheada? No tan rápido."
     ],
     "juegos": [
-        "God of War",
         "Ratchet & Clank",
         "LittleBigPlanet 3",
         "Marvel's Spider-Man",
@@ -49,7 +49,6 @@
         "Red Dead Redemption 2",
         "Persona 5",
         "Gran Turismo 6",
-        "Days Gone",
         "Detroit: Become Human",
         "The Evil Within 2",
         "The Last of Us Remastered",
@@ -60,7 +59,11 @@
         "Resident Evil 4",
         "Elden Ring",
         "Cyberpunk 2077",
-        "Marvels Spider-Man Remastered"
+        "Marvels Spider-Man Remastered",
+        "The Last of Us Part II",
+        "God of War",
+        "Days Gone",
+        "Control"
     ],
     "temas": [
         "Do not request games/FPKGs do not a",
@@ -80,7 +83,12 @@
         "Dudas sobre partidas guardadas y multijugador local en PS4 y PS3",
         "Tres expansiones de Warnel Chawpiovs y sus novedades de contenido",
         "Aclaramos dudas sobre seguridad, partidas guardadas y multijugador local en PS4 y PS3.",
-        "3 cosas ocultas que puedes hacer cuando liberas tu PS4 o PS3"
+        "3 cosas ocultas que puedes hacer cuando liberas tu PS4 o PS3",
+        "Mito vs Realidad: el calor en tu PS4"
     ],
-    "youtube_ids": []
+    "youtube_ids": [],
+    "categorias": [
+        "mitos:temperatura"
+    ],
+    "estilos": []
 }
