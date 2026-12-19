@@ -43,7 +43,8 @@
         "¿Vas a perder tu avance de cien horas?",
         "¿Para flashear tu PS4 hay que abrirla? Para nada.",
         "¿Flasheada ya no puedes jugar con tu hermano?",
-        "¿En una consola flasheada vienen juegos que ni te gustan?"
+        "¿En una consola flasheada vienen juegos que ni te gustan?",
+        "¿Te quedaste sin espacio en tu PS4 flasheada?"
     ],
     "juegos": [
         "Ratchet & Clank",
@@ -60,12 +61,9 @@
         "Resident Evil 4",
         "Cyberpunk 2077",
         "Marvels Spider-Man Remastered",
-        "The Last of Us Part II",
         "God of War",
         "Control",
-        "God of War Ragnarok",
         "Days Gone",
-        "Ghost of Tsushima",
         "Uncharted 4",
         "Cuphead",
         "Crash Team Racing Nitro-Fueled",
@@ -73,8 +71,11 @@
         "Castle Crashers",
         "Elden Ring",
         "Persona 5",
+        "The Witcher 3",
         "Red Dead Redemption 2",
-        "The Witcher 3"
+        "God of War Ragnarok",
+        "The Last of Us Part II",
+        "Ghost of Tsushima"
     ],
     "temas": [
         "Do not request games/FPKGs do not a",
@@ -99,7 +100,8 @@
         "Mito vs Realidad: tus partidas guardadas",
         "Mito vs Realidad: flasheo sin abrir tu consola",
         "Mito vs Realidad: jugar de a dos en casa",
-        "Mito vs Realidad: tu catálogo a medida"
+        "Mito vs Realidad: tu catálogo a medida",
+        "Mito vs Realidad: renueva tus juegos cuando quieras"
     ],
     "youtube_ids": [],
     "categorias": [
@@ -107,7 +109,8 @@
         "mitos:partidas",
         "mitos:dano_consola",
         "mitos:dos_mandos",
-        "mitos:catalogo_personal"
+        "mitos:catalogo_personal",
+        "mitos:espacio_disco"
     ],
     "estilos": []
 }
