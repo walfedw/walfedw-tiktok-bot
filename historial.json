@@ -45,7 +45,8 @@
         "¿Flasheada ya no puedes jugar con tu hermano?",
         "¿En una consola flasheada vienen juegos que ni te gustan?",
         "¿Te quedaste sin espacio en tu PS4 flasheada?",
-        "No juegues ninguno de estos tres con audífonos."
+        "No juegues ninguno de estos tres con audífonos.",
+        "Usar una consola flasheada es más fácil de lo que crees."
     ],
     "juegos": [
         "Ratchet & Clank",
@@ -59,8 +60,6 @@
         "Bloodborne",
         "Infamous Second Son",
         "Uncharted 4: A Thief's End",
-        "Resident Evil 4",
-        "Cyberpunk 2077",
         "Marvels Spider-Man Remastered",
         "God of War",
         "Control",
@@ -70,7 +69,6 @@
         "Crash Team Racing Nitro-Fueled",
         "Rayman Legends",
         "Castle Crashers",
-        "Elden Ring",
         "Persona 5",
         "The Witcher 3",
         "Red Dead Redemption 2",
@@ -80,7 +78,11 @@
         "Alien Isolation",
         "Resident Evil 7",
         "Outlast",
-        "Until Dawn"
+        "Until Dawn",
+        "Resident Evil 4",
+        "Elden Ring",
+        "Cyberpunk 2077",
+        "Horizon Forbidden West"
     ],
     "temas": [
         "Do not request games/FPKGs do not a",
@@ -107,7 +109,8 @@
         "Mito vs Realidad: jugar de a dos en casa",
         "Mito vs Realidad: tu catálogo a medida",
         "Mito vs Realidad: renueva tus juegos cuando quieras",
-        "Top 3 de terror para jugar de noche"
+        "Top 3 de terror para jugar de noche",
+        "Mito vs Realidad: usar tu consola flasheada"
     ],
     "youtube_ids": [],
     "categorias": [
@@ -117,7 +120,8 @@
         "mitos:dos_mandos",
         "mitos:catalogo_personal",
         "mitos:espacio_disco",
-        "top3:terror"
+        "top3:terror",
+        "mitos:reinicio"
     ],
     "estilos": []
 }
